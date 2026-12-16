@@ -3,7 +3,7 @@ import requests
 from SHUKLAMUSIC import app
 
 
-TMDB_API_KEY = "23c3b139c6d59ebb608fe6d5b974d888"
+TMDB_API_KEY = "YOUR_TMDB_API_KEY_HERE"
 
 
 @app.on_message(filters.command("movie"))

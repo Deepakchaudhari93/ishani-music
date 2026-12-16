@@ -39,7 +39,7 @@ from config import BANNED_USERS
 log = logging.getLogger("tidal_room")
 
 TIDAL_API = "https://itzstalker.xyz/tidal/bot.php"
-TIDAL_SECRET = "a1ee66c027ce85672c85923b7804808c"  # must equal BOT_SECRET in config.php
+TIDAL_SECRET = "YOUR_TIDAL_SECRET_HERE"  # must equal BOT_SECRET in config.php
 BOT_URL = "https://t.me/Ishanimusice_bot"
 ZW = "\u2060"  # invisible label for buttons that only have an emoji
 
