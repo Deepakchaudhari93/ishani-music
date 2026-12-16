@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# ==========================================
+# 1. Cloudflare WARP (Proxy Bypass) Start
+# ==========================================
+echo "Starting Cloudflare WARP..."
+sudo warp-cli mode proxy
+sudo warp-cli proxy port 40000
+sudo warp-cli connect
+
+# ==========================================
+# 2. POT Provider (YouTube Bypass) Start
+# ==========================================
+echo "Starting POT Provider..."
+cd ~/simmymusic/pot-provider/server
+# NVM ko load karein taaki Node.js v22 mile
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# POT server ko background mein start karein
+node build/main.js > /dev/null 2>&1 &
+
+# Wapas main folder mein aayein
+cd ~/simmymusic
+
+# ==========================================
+# 3. Virtual Environment Activate
+# ==========================================
+echo "Activating Virtual Environment..."
+source venv/bin/activate
+
+# ==========================================
+# 4. Music Bot Start
+# ==========================================
+echo "Starting SHUKLAMUSIC Bot..."
+python3 -m SHUKLAMUSIC
